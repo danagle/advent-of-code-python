@@ -3,17 +3,17 @@ Advent of Code 2026
 Day 3: Foggy Forest
 https://adventofcode.com/2026/day/3
 """
+
 from pathlib import Path
 
 
-def read_input_file(filepath: str = "input.txt") -> liist[str]:
+def read_input_file(filepath: str = "input.txt") -> list[str]:
     """Reads in the input file."""
     return Path(filepath).read_text(encoding="utf-8").strip().splitlines()
 
 
 def count_tree_squares(grid: list[str]) -> int:
     h = len(grid)
-    w = len(grid[0])
 
     trees: set[tuple[int, int]] = set()
     row_cols: list[list[int]] = [[] for _ in range(h)]
@@ -42,10 +42,7 @@ def count_tree_squares(grid: list[str]) -> int:
 
 def count_all_squares(grid: list[str]) -> int:
     trees = [
-        (r, c)
-        for r, line in enumerate(grid)
-        for c, ch in enumerate(line)
-        if ch == "#"
+        (r, c) for r, line in enumerate(grid) for c, ch in enumerate(line) if ch == "#"
     ]
     tree_set = set(trees)
 
@@ -64,10 +61,7 @@ def count_all_squares(grid: list[str]) -> int:
 
 def count_squares(rows: list[str], aligned_only: bool = False) -> int:
     trees = [
-        (r, c)
-        for r, line in enumerate(rows)
-        for c, ch in enumerate(line)
-        if ch == "#"
+        (r, c) for r, line in enumerate(rows) for c, ch in enumerate(line) if ch == "#"
     ]
     tree_set = set(trees)
 
